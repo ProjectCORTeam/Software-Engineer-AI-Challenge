@@ -40,8 +40,15 @@ Crea una cadena de Langchain (chain) que:
 - Use el retriever para obtener el contexto relevante
 - Pase la pregunta y el contexto a un modelo de lenguaje (LLM) para generar una respuesta
 
-### 5. Probar el Sistema
+### 5. Construir API REST Dockerizada
+- Crea una API REST usando FastAPI o Flask
+- La API debe tener una sola ruta: `/ask`
+- Esta ruta debe recibir preguntas vía POST y devolver respuestas del chatbot
+- Dockeriza la aplicación para facilitar el despliegue
+
+### 6. Probar el Sistema
 - Demuestra que el sistema funciona haciendo al menos dos preguntas relevantes al texto
+- Prueba tanto la versión de línea de comandos como la API REST
 
 ## Estructura del Proyecto
 
@@ -50,19 +57,23 @@ Software-Engineer-AI-Challenge/
 ├── README.md
 ├── requirements.txt
 ├── chatbot.py
+├── api.py
+├── Dockerfile
 └── test_questions.py
 ```
 
+**Nota sobre Docker**: Se incluye un `Dockerfile` de ejemplo como punto de partida. Los candidatos pueden optimizarlo según las mejores prácticas de Docker para mejorar los tiempos de build y la eficiencia del cache.
+
 ## Instalación y Configuración
 
-### Prerrequisitos
-- Python 3.8 o superior
-- pip (gestor de paquetes de Python)
-
-### Instalación de Dependencias
+Usa Docker para ejecutar la aplicación:
 
 ```bash
-pip install -r requirements.txt
+# Construir la imagen Docker
+docker build -t cor-chatbot-api .
+
+# Ejecutar el contenedor
+docker run -p 8000:8000 --env-file .env cor-chatbot-api
 ```
 
 ### Variables de Entorno
@@ -75,11 +86,7 @@ OPENAI_API_KEY=tu_api_key_aqui
 
 ## Uso
 
-### Ejecutar el Chatbot
-
-```bash
-python chatbot.py
-```
+La API estará disponible en `http://localhost:8000` con la ruta `/ask` para hacer preguntas.
 
 ### Ejecutar las Pruebas
 
@@ -98,6 +105,8 @@ python test_questions.py
 ## Criterios de Evaluación
 
 - **Funcionalidad**: El chatbot debe responder correctamente a las preguntas basándose en el texto proporcionado
+- **API REST**: La API debe funcionar correctamente con la ruta `/ask` y manejar requests/responses apropiadamente
+- **Dockerización**: La aplicación debe ejecutarse correctamente en un contenedor Docker
 - **Arquitectura**: Uso apropiado de LangChain y sus componentes
 - **Código**: Código limpio, bien documentado y siguiendo buenas prácticas de Python
 - **Documentación**: README claro y completo
@@ -109,6 +118,8 @@ python test_questions.py
 - **OpenAI**: Para embeddings y LLM (alternativamente, modelos open-source)
 - **FAISS/ChromaDB**: Para almacenamiento de vectores
 - **Python**: Lenguaje de programación principal
+- **FastAPI/Flask**: Para la API REST
+- **Docker**: Para containerización de la aplicación
 
 ## Notas Importantes
 
@@ -120,10 +131,11 @@ python test_questions.py
 ## Entrega
 
 El candidato debe entregar:
-1. Código fuente completo y funcional
-2. README con instrucciones de instalación y uso
-3. Ejemplos de ejecución con preguntas y respuestas
-4. Cualquier documentación adicional relevante
+1. Código fuente completo y funcional (incluyendo chatbot y API REST)
+2. Dockerfile y archivos de configuración necesarios
+3. README con instrucciones de instalación y uso (tanto para ejecución local como Docker)
+4. Ejemplos de ejecución con preguntas y respuestas (línea de comandos y API)
+5. Cualquier documentación adicional relevante
 
 ---
 
